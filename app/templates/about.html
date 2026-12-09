@@ -1,0 +1,62 @@
+{% extends 'base.html' %} {% block title %}About the detector{% endblock %} {%
+block content %}
+<section class="about-hero">
+  <div class="eyebrow">
+    <span class="status-dot"></span> DEEPFAKE AUDIO DETECTION
+  </div>
+  <h1>Listening with a little<br /><span>more context.</span></h1>
+  <p>
+    Deepfake Audio Detection demonstrates machine learning for audio
+    authenticity. It helps surface patterns associated with genuine or synthetic
+    speech.
+  </p>
+  <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary-action"
+    >Open the detector <span aria-hidden="true">→</span></a
+  >
+</section>
+<div class="about-grid">
+  <section class="panel about-panel">
+    <span class="section-kicker">THE PROCESS</span>
+    <h2>From audio to assessment</h2>
+    <p>
+      Upload a supported recording and the application extracts Mel-frequency
+      cepstral coefficients (MFCCs). A trained Random Forest classifier uses
+      those features to produce a REAL or FAKE label and a fake probability
+      score.
+    </p>
+    <div class="process-steps">
+      <div>
+        <b>01</b
+        ><span
+          ><strong>Audio input</strong
+          ><small>WAV, MP3, FLAC, or OGG</small></span
+        >
+      </div>
+      <div>
+        <b>02</b
+        ><span
+          ><strong>Feature extraction</strong
+          ><small>MFCC features computed from audio</small></span
+        >
+      </div>
+      <div>
+        <b>03</b
+        ><span
+          ><strong>Model assessment</strong
+          ><small>Random Forest prediction and score</small></span
+        >
+      </div>
+    </div>
+  </section>
+  <section class="panel about-note">
+    <span class="about-note-icon">i</span
+    ><span class="section-kicker">INTERPRETING RESULTS</span>
+    <h2>A useful signal, not a guarantee.</h2>
+    <p>
+      Automated model results can be affected by recording conditions, audio
+      quality, and differences between training data and new recordings. Treat
+      the output as an informational assessment, not a definitive judgment.
+    </p>
+  </section>
+</div>
+{% endblock %}

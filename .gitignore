@@ -1,0 +1,26 @@
+venv/
+<<<<<<< HEAD
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Ignore uploaded test audio files
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# Ignore temporary files
+*.log
+instance/
+=======
+__pycache__/
+*.pyc
+models/
+*.joblib
+>>>>>>> origin/main

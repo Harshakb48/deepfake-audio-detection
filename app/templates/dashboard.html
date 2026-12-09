@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Detector{% endblock %}
+{% block content %}
+<section class="dashboard-head">
+  <div><div class="eyebrow"><span class="status-dot"></span> AUDIO AUTHENTICITY WORKSPACE</div><h1>Good audio deserves <span>clear answers.</span></h1><p>Analyze a recording for signs of synthetic or manipulated speech with your trained detection model.</p></div>
+  <div class="workspace-badge"><span class="workspace-icon">⌁</span><div><strong>Private analysis</strong><small>Your audio is processed securely</small></div></div>
+</section>
+
+<div class="dashboard-grid">
+  <section class="panel upload-panel">
+    <div class="panel-heading"><div><span class="section-kicker">NEW ANALYSIS</span><h2>Upload audio</h2><p>Choose a recording to run through the detector.</p></div><span class="step-number">01</span></div>
+    <form method="post" enctype="multipart/form-data" id="uploadForm">
+      <label for="audio_file" class="drop-zone" id="dropZone" tabindex="0" aria-label="Choose an audio file or drag one here">
+        <span class="upload-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 31V9m0 0-8 8m8-8 8 8M10 29v8a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <strong>Drop your audio file here</strong><span class="drop-subtext">or choose a file from your device</span>
+        <span class="btn btn-browse" aria-hidden="true">Browse files</span>
+        <span class="file-name" id="fileName" aria-live="polite">No file selected</span>
+        <input type="file" id="audio_file" name="audio_file" accept=".wav,.mp3,.flac,.ogg,audio/*" required />
+      </label>
+      <div class="upload-meta"><span><span class="meta-check">✓</span> WAV, MP3, FLAC, OGG</span><span>Up to 25 MB</span></div>
+      <div class="upload-actions"><button class="btn btn-primary-action" type="submit"><span>Analyze audio</span><span aria-hidden="true">→</span></button><button type="button" id="clearBtn" class="btn btn-clear">Clear</button></div>
+    </form>
+    <div id="loader" class="analysis-loader d-none" role="status"><span class="loader-pulse"></span><span>Analyzing your recording…</span></div>
+    {% if filename %}<div class="audio-player-wrap"><div class="result-section-label">YOUR RECORDING</div><audio id="uploadedAudio" controls preload="metadata"><source src="{{ url_for('static', filename='uploads/' ~ filename) }}" />Your browser does not support audio playback.</audio></div>{% endif %}
+    {% if metadata %}<div class="metadata-grid"><div><span>FILE</span><strong>{{ metadata.name }}</strong></div><div><span>FORMAT</span><strong>{{ metadata.format }}</strong></div><div><span>DURATION</span><strong>{{ metadata.duration }} sec</strong></div><div><span>SAMPLE RATE</span><strong>{{ metadata.samplerate }} Hz</strong></div><div><span>CHANNELS</span><strong>{{ metadata.channels }}</strong></div></div>{% endif %}
+  </section>
+
+  <section class="panel result-panel {% if result and result.label == 'Fake' %}result-fake{% elif result %}result-real{% endif %}" aria-live="polite">
+    <div class="panel-heading"><div><span class="section-kicker">DETECTION REPORT</span><h2>Analysis result</h2><p>Model assessment for the uploaded recording.</p></div><span class="step-number">02</span></div>
+    {% if result %}
+      <div class="result-content">
+        <div class="result-status-icon" aria-hidden="true">{% if result.label == 'Fake' %}<svg viewBox="0 0 32 32" fill="none"><path d="M16 4 29 27H3L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v7m0 3v.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>{% else %}<svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v8c0 7-4.7 11.5-11 14-6.3-2.5-11-7-11-14V7l11-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10.5 16 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</div>
+        <span class="result-overline">MODEL CLASSIFICATION</span>
+        <h3 id="predLabel">{{ result.label }}{% if result.label == 'Fake' %} audio detected{% else %} audio detected{% endif %}</h3>
+        <p class="result-description">{% if result.label == 'Fake' %}The model found patterns consistent with synthetic or manipulated speech.{% else %}The model found patterns more consistent with natural speech.{% endif %}</p>
+        <div class="score-card"><div class="score-heading"><span>FAKE PROBABILITY</span><strong id="predScore">{{ '%.1f'|format(result.score * 100) }}<small>%</small></strong></div><div class="score-track" role="img" aria-label="Fake probability {{ '%.1f'|format(result.score * 100) }} percent"><div class="score-fill" style="width: {{ (result.score * 100)|round(1) }}%"></div><span class="score-threshold" aria-hidden="true"></span></div><div class="score-scale"><span>Likely real</span><span>50% threshold</span><span>Likely fake</span></div></div>
+        <div class="confidence-note"><span class="info-icon">i</span><span>This probability reflects the model score and should be interpreted as an automated assessment.</span></div>
+      </div>
+    {% else %}
+      <div class="empty-result"><div class="empty-visual" aria-hidden="true"><span class="wave wave-a"></span><span class="wave wave-b"></span><span class="wave wave-c"></span><span class="wave-core"><svg viewBox="0 0 32 32" fill="none"><path d="M4 16h5l3-8 6 16 4-12 2 4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Ready when you are</h3><p>Your detection report will appear here after you upload an audio file.</p><div class="empty-steps"><span><b>1</b> Add a file</span><i></i><span><b>2</b> Run analysis</span><i></i><span><b>3</b> Review result</span></div></div>
+    {% endif %}
+  </section>
+</div>
+<p class="dashboard-footnote"><span aria-hidden="true">◈</span> Results are generated by a machine learning model and are provided for informational use.</p>
+{% endblock %}
