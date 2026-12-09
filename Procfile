@@ -1,1 +1,1 @@
-web: gunicorn --chdir "deepfake audio detection" scripts.run:app
+web: gunicorn scripts.run:app

@@ -1,26 +1,34 @@
+# Python environments and bytecode
 venv/
-<<<<<<< HEAD
 .venv/
+env/
 __pycache__/
 *.py[cod]
+
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
+
+# Test and temporary files
 .pytest_cache/
 .mypy_cache/
-.DS_Store
-Thumbs.db
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+instance/
 
-# Ignore uploaded test audio files
+# Uploaded test audio (keep the directory placeholder)
 app/static/uploads/*
 !app/static/uploads/.gitkeep
 
-# Ignore temporary files
-*.log
-instance/
-=======
-__pycache__/
-*.pyc
-models/
-*.joblib
->>>>>>> origin/main
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+
+# Trained model is intentionally tracked: models/rf_model.joblib
